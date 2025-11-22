@@ -1,0 +1,165 @@
+============================================================================================================================================
+TRAINING PRUNING COMPARISON RESULTS
+============================================================================================================================================
+
+TRAINING PARAMETERS:
+--------------------------------------------------------------------------------------------------------------------------------------------
+Timestamp: 2025-11-21 23:29:06
+Prune ratios: [0, 0.5, 0.9]
+Batch sizes: [1, 5, 10, 100]
+Min channels: 2
+Profiles per ratio: 5
+Runs per profile: 100
+Warmups per profile: 20
+Number of classes: 1000
+Quantization (int8): False
+Device: CUDA
+CUDA Device: NVIDIA GeForce RTX 4070 Ti SUPER
+CUDA Version: 13.0
+PyTorch Version: 2.9.1+cu130
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+RESULTS SUMMARY:
+--------------------------------------------------------------------------------------------------------------------------------------------
+Prune Ratio     Batch Size      Mean Forward (ms)    Mean Backward (ms)   Mean Total (ms)      Speedup vs 0.0  Parameters      VRAM (MB)      
+--------------------------------------------------------------------------------------------------------------------------------------------
+0               1               6.9085               5.7020               12.6105              1.0000         x 11,689,512      175.09         
+0.5             1               6.8825               5.8486               12.7311              0.9905         x 3,055,880       136.19         
+0.9             1               6.6622               5.2808               11.9430              1.0559         x 162,578         44.09          
+0               5               10.0176              9.4714               19.4890              1.0000         x 11,689,512      484.49         
+0.5             5               6.0620               5.4611               11.5232              1.6913         x 3,055,880       183.25         
+0.9             5               6.3715               5.9484               12.3199              1.5819         x 162,578         54.82          
+0               10              13.4556              14.1910              27.6466              1.0000         x 11,689,512      864.32         
+0.5             10              6.2735               6.0164               12.2900              2.2495         x 3,055,880       234.57         
+0.9             10              6.2096               5.3143               11.5240              2.3991         x 162,578         67.82          
+0               100             96.5162              111.1296             207.6459             1.0000         x 11,689,512      7894.36        
+0.5             100             12.1394              21.8440              33.9834              6.1102         x 3,055,880       1216.65        
+0.9             100             6.6329               8.7995               15.4325              13.4551        x 162,578         297.20         
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+DETAILED RESULTS:
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+Prune ratio 0, Batch size 1:
+  Forward times (ms): Mean=6.9085, Min=6.4775, Max=7.7700
+  Backward times (ms): Mean=5.7020, Min=5.2840, Max=6.5572
+  Total times (ms): Mean=12.6105, Min=11.7646, Max=14.3272
+  Parameters: 11,689,512
+  VRAM usage: 175.09 MB
+  Individual forward times (ms): ['6.4775', '6.4806', '6.6592', '7.1553', '7.7700']
+  Individual backward times (ms): ['5.4100', '5.2840', '5.5407', '5.7179', '6.5572']
+  Individual total times (ms): ['11.8875', '11.7646', '12.1999', '12.8732', '14.3272']
+
+Prune ratio 0.5, Batch size 1:
+  Forward times (ms): Mean=6.8825, Min=6.4712, Max=7.2654
+  Backward times (ms): Mean=5.8486, Min=5.2963, Max=6.3200
+  Total times (ms): Mean=12.7311, Min=11.7675, Max=13.5854
+  Parameters: 3,055,880
+  VRAM usage: 136.19 MB
+  Individual forward times (ms): ['6.4712', '6.9621', '7.2654', '6.8599', '6.8540']
+  Individual backward times (ms): ['5.2963', '6.0717', '6.3200', '5.8083', '5.7469']
+  Individual total times (ms): ['11.7675', '13.0338', '13.5854', '12.6682', '12.6009']
+
+Prune ratio 0.9, Batch size 1:
+  Forward times (ms): Mean=6.6622, Min=5.7909, Max=7.7479
+  Backward times (ms): Mean=5.2808, Min=4.6380, Max=6.3272
+  Total times (ms): Mean=11.9430, Min=10.4289, Max=14.0750
+  Parameters: 162,578
+  VRAM usage: 44.09 MB
+  Individual forward times (ms): ['6.5003', '7.7479', '5.7909', '6.5015', '6.7702']
+  Individual backward times (ms): ['4.9994', '6.3272', '4.6380', '5.3269', '5.1125']
+  Individual total times (ms): ['11.4998', '14.0750', '10.4289', '11.8283', '11.8828']
+
+Prune ratio 0, Batch size 5:
+  Forward times (ms): Mean=10.0176, Min=9.8701, Max=10.1889
+  Backward times (ms): Mean=9.4714, Min=9.3893, Max=9.5958
+  Total times (ms): Mean=19.4890, Min=19.3561, Max=19.6931
+  Parameters: 11,689,512
+  VRAM usage: 484.49 MB
+  Individual forward times (ms): ['9.9364', '9.8701', '9.9951', '10.1889', '10.0974']
+  Individual backward times (ms): ['9.4447', '9.4861', '9.3893', '9.4413', '9.5958']
+  Individual total times (ms): ['19.3811', '19.3561', '19.3844', '19.6302', '19.6931']
+
+Prune ratio 0.5, Batch size 5:
+  Forward times (ms): Mean=6.0620, Min=5.5832, Max=6.4162
+  Backward times (ms): Mean=5.4611, Min=5.0580, Max=5.8072
+  Total times (ms): Mean=11.5232, Min=10.6412, Max=12.2234
+  Parameters: 3,055,880
+  VRAM usage: 183.25 MB
+  Individual forward times (ms): ['6.4162', '6.2392', '6.1374', '5.9340', '5.5832']
+  Individual backward times (ms): ['5.8072', '5.5139', '5.5084', '5.4182', '5.0580']
+  Individual total times (ms): ['12.2234', '11.7532', '11.6458', '11.3522', '10.6412']
+
+Prune ratio 0.9, Batch size 5:
+  Forward times (ms): Mean=6.3715, Min=5.9150, Max=6.6901
+  Backward times (ms): Mean=5.9484, Min=5.3774, Max=6.4787
+  Total times (ms): Mean=12.3199, Min=11.2924, Max=13.1688
+  Parameters: 162,578
+  VRAM usage: 54.82 MB
+  Individual forward times (ms): ['6.4854', '6.4683', '5.9150', '6.6901', '6.2987']
+  Individual backward times (ms): ['5.7999', '5.8572', '5.3774', '6.4787', '6.2288']
+  Individual total times (ms): ['12.2853', '12.3256', '11.2924', '13.1688', '12.5275']
+
+Prune ratio 0, Batch size 10:
+  Forward times (ms): Mean=13.4556, Min=13.3259, Max=13.5981
+  Backward times (ms): Mean=14.1910, Min=14.1584, Max=14.2488
+  Total times (ms): Mean=27.6466, Min=27.5203, Max=27.7652
+  Parameters: 11,689,512
+  VRAM usage: 864.32 MB
+  Individual forward times (ms): ['13.3275', '13.4801', '13.5464', '13.3259', '13.5981']
+  Individual backward times (ms): ['14.2488', '14.1584', '14.1861', '14.1944', '14.1671']
+  Individual total times (ms): ['27.5763', '27.6385', '27.7325', '27.5203', '27.7652']
+
+Prune ratio 0.5, Batch size 10:
+  Forward times (ms): Mean=6.2735, Min=6.2108, Max=6.3586
+  Backward times (ms): Mean=6.0164, Min=5.9684, Max=6.0602
+  Total times (ms): Mean=12.2900, Min=12.1792, Max=12.3637
+  Parameters: 3,055,880
+  VRAM usage: 234.57 MB
+  Individual forward times (ms): ['6.2938', '6.2593', '6.2108', '6.2451', '6.3586']
+  Individual backward times (ms): ['5.9960', '6.0525', '5.9684', '6.0602', '6.0051']
+  Individual total times (ms): ['12.2898', '12.3118', '12.1792', '12.3052', '12.3637']
+
+Prune ratio 0.9, Batch size 10:
+  Forward times (ms): Mean=6.2096, Min=6.0791, Max=6.3988
+  Backward times (ms): Mean=5.3143, Min=5.0302, Max=5.4683
+  Total times (ms): Mean=11.5240, Min=11.1572, Max=11.8670
+  Parameters: 162,578
+  VRAM usage: 67.82 MB
+  Individual forward times (ms): ['6.1270', '6.1752', '6.2680', '6.3988', '6.0791']
+  Individual backward times (ms): ['5.0302', '5.1970', '5.4369', '5.4683', '5.4394']
+  Individual total times (ms): ['11.1572', '11.3722', '11.7049', '11.8670', '11.5185']
+
+Prune ratio 0, Batch size 100:
+  Forward times (ms): Mean=96.5162, Min=92.4951, Max=99.7236
+  Backward times (ms): Mean=111.1296, Min=107.9869, Max=113.7845
+  Total times (ms): Mean=207.6459, Min=200.5157, Max=213.5080
+  Parameters: 11,689,512
+  VRAM usage: 7894.36 MB
+  Individual forward times (ms): ['99.7236', '98.1569', '99.6769', '92.4951', '92.5288']
+  Individual backward times (ms): ['113.7845', '111.9753', '113.7783', '108.1232', '107.9869']
+  Individual total times (ms): ['213.5080', '210.1322', '213.4552', '200.6182', '200.5157']
+
+Prune ratio 0.5, Batch size 100:
+  Forward times (ms): Mean=12.1394, Min=11.9197, Max=12.2616
+  Backward times (ms): Mean=21.8440, Min=21.6621, Max=22.1405
+  Total times (ms): Mean=33.9834, Min=33.5818, Max=34.4021
+  Parameters: 3,055,880
+  VRAM usage: 1216.65 MB
+  Individual forward times (ms): ['12.2185', '12.2147', '12.2616', '12.0825', '11.9197']
+  Individual backward times (ms): ['21.7896', '21.9017', '22.1405', '21.7259', '21.6621']
+  Individual total times (ms): ['34.0081', '34.1164', '34.4021', '33.8084', '33.5818']
+
+Prune ratio 0.9, Batch size 100:
+  Forward times (ms): Mean=6.6329, Min=6.2229, Max=7.0928
+  Backward times (ms): Mean=8.7995, Min=8.4213, Max=9.2209
+  Total times (ms): Mean=15.4325, Min=14.6442, Max=16.3137
+  Parameters: 162,578
+  VRAM usage: 297.20 MB
+  Individual forward times (ms): ['6.5002', '7.0928', '6.2229', '6.3736', '6.9752']
+  Individual backward times (ms): ['8.6265', '9.2209', '8.4213', '8.6053', '9.1236']
+  Individual total times (ms): ['15.1267', '16.3137', '14.6442', '14.9789', '16.0988']
+
+============================================================================================================================================
+END OF RESULTS
+============================================================================================================================================
